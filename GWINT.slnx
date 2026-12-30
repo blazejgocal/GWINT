@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="GWINT.App/GWINT.App.csproj" />
+  <Project Path="GWINT.Core/GWINT.Core.csproj" />
+</Solution>
