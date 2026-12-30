@@ -1,5 +1,6 @@
-﻿using GWINT.Core.Enums;
-using GWINT.Core.Models;
+﻿using GWINT.Core.Models;
+using System.Text.Json;
+using System.Text.Json.Serialization;
 
 namespace GWINT.App
 {
@@ -7,12 +8,21 @@ namespace GWINT.App
     {
         public static void Main(string[] args)
         {
-            Card warrior = new Card(1, "Warrior", Faction.Skellige, CardType.Unit, 6, new List<RowType> { RowType.Melee }, Ability.None, null, false);
-            Card storm = new Card(2, "Storm", Faction.Neutral, CardType.Special, null, new List<RowType> { }, Ability.FogAndRain, null, false);
-            Card leader = new Card(3, "Leader", Faction.Skellige, CardType.Leader, null, new List<RowType> { }, Ability.KingBran, null, false);
-            Console.WriteLine(warrior.Name + " " + warrior.BaseStrength);
-            Console.WriteLine(storm.Name + " " + storm.Ability);
-            Console.WriteLine(leader.Name + " " + leader.Faction + " " + leader.Ability);
+            string baseDirectory = AppContext.BaseDirectory;
+            string filePath = Path.Combine(baseDirectory, "Data", "cards.json");
+            string json = File.ReadAllText(filePath);
+            JsonSerializerOptions options = new JsonSerializerOptions();
+            options.Converters.Add(new JsonStringEnumConverter());
+            CardDatabase? database = JsonSerializer.Deserialize<CardDatabase>(json, options);
+
+            if (database != null)
+            {
+                Console.WriteLine("Liczba wczytanych kart: " + database.Cards.Count);
+                foreach (Card card in database.Cards)
+                {
+                    Console.WriteLine($"{card.Name} {card.Faction} {card.Type}");
+                }
+            }
         }
     }
 }

@@ -1,0 +1,53 @@
+﻿{
+  "Cards": [
+    {
+      "Id": 1,
+      "Name": "Warrior",
+      "Faction": "Skellige",
+      "Type": "Unit",
+      "BaseStrength": 6,
+      "AllowedRows": [
+        "Melee"
+      ],
+      "Ability": "None",
+      "RelatedCardId": null,
+      "IsHero": false
+    },
+    {
+      "Id": 2,
+      "Name": "Storm",
+      "Faction": "Neutral",
+      "Type": "Special",
+      "BaseStrength": null,
+      "AllowedRows": [],
+      "Ability": "FogAndRain",
+      "RelatedCardId": null,
+      "IsHero": false
+    },
+    {
+      "Id": 3,
+      "Name": "Leader",
+      "Faction": "Skellige",
+      "Type": "Leader",
+      "BaseStrength": null,
+      "AllowedRows": [],
+      "Ability": "KingBran",
+      "RelatedCardId": null,
+      "IsHero": false
+    },
+    {
+      "Id": 4,
+      "Name": "Scout",
+      "Faction": "Neutral",
+      "Type": "Unit",
+      "BaseStrength": 4,
+      "AllowedRows": [
+        "Melee",
+        "Ranged"
+      ],
+      "Ability": "None",
+      "RelatedCardId": null,
+      "IsHero": false
+    }
+  ]
+}

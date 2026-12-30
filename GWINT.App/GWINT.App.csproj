@@ -3,6 +3,12 @@
   <ItemGroup>
     <ProjectReference Include="..\GWINT.Core\GWINT.Core.csproj" />
   </ItemGroup>
+  <ItemGroup>
+    <None Update=".\Data\cards.json">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <CopyToPublishDirectory>PreserveNewest</CopyToPublishDirectory>
+    </None>
+  </ItemGroup>
 
   <PropertyGroup>
     <OutputType>Exe</OutputType>
